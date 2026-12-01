@@ -56,7 +56,13 @@ header{flex-shrink:0}
 #bestSignatures{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:850px){#bestSignatures{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){#bestSignatures{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.best-sig-card h3{overflow-wrap:anywhere}.best-sig-cover{width:100%;margin:0}.best-sig-cover img{z-index:0}.best-sig-card p{white-space:pre-wrap;overflow-wrap:anywhere}.best-sig-cover{cursor:default}.best-sig-card .best-video-btn{width:100%;margin-top:auto;padding:8px 5px;font-size:12px;border:1px solid #c3a3ff55;background:linear-gradient(110deg,#a77bd0,#7050ab);color:#fff;box-shadow:0 3px 12px #10091c35}.best-sig-card .best-video-btn:hover{border-color:#e3c7ff;filter:brightness(1.13)}
+.best-sig-card h3{overflow-wrap:anywhere}.best-sig-cover{width:100%;margin:0}.best-sig-cover img{z-index:0}.best-sig-card p{white-space:pre-wrap;overflow-wrap:anywhere}.best-sig-cover{cursor:default}/* Iridescent video button — only in Best Signature cards. */
+.best-sig-card .best-video-btn{width:100%;margin-top:auto;padding:8px 5px;font-size:12px;font-weight:800;border:1px solid #f2deffb8;border-radius:8px;color:#302047;background:linear-gradient(110deg,transparent 30%,#ffffff85 48%,transparent 65%),linear-gradient(115deg,#c5a7f6 0%,#f1c9ff 24%,#b6eaff 48%,#e7e0ff 65%,#f5c6ee 82%,#c5a7f6 100%);background-size:250% 100%,200% 100%;background-position:100% 50%,0% 50%;box-shadow:inset 0 1px 0 #ffffffb8,0 3px 14px #ba91ff38;animation:bestHoloShimmer 6s ease-in-out infinite;transition:transform .2s,box-shadow .2s,filter .2s}
+.best-sig-card .best-video-btn:hover{border-color:#fff;filter:brightness(1.06);box-shadow:inset 0 1px 0 #fff,0 0 18px #d2adff80;transform:translateY(-2px)}
+.best-sig-card .best-video-btn:active{transform:translateY(0)}
+.best-sig-card .best-video-btn:focus-visible{outline:2px solid #a7e8ff;outline-offset:3px}
+@keyframes bestHoloShimmer{0%,100%{background-position:100% 50%,0% 50%}50%{background-position:0% 50%,100% 50%}}
+@media(prefers-reduced-motion:reduce){.best-sig-card .best-video-btn{animation:none;background-position:70% 50%,40% 50%}}
 </style></head><body>
 <header><div class="nav"><a class="logo" href="#home">HAYANG<small>FANPAGE</small></a><nav id="nav" aria-label="주 메뉴"><a href="#home">HOME</a><a href="#profile">PROFILE</a><a href="#notice">NOTICE</a><a href="#schedule">SCHEDULE</a><a href="#gallery">GALLERY</a><a href="#signature">SIGNATURE</a><a href="#best-signature">잘하는 시그</a><a href="#fan-ranking">RANKING</a><a href="#fan-board">BOARD</a><a href="#guestbook">GUESTBOOK</a><a href="#point-shop">SHOP</a><a href="#attendance-calendar">CHECK-IN</a></nav><span class="status" id="status"><i class="dot"></i><span id="statusText">미설정</span></span><button type="button" class="btn fan-account" id="fanAccount" data-fan="account">로그인 · 가입</button><button class="menu" id="menu" aria-label="메뉴 열기" aria-expanded="false">☰</button></div></header>
 <main class="shell" id="siteMain"><section class="hero" id="home"><div><div class="eyebrow">WELCOME TO HAYANG’S UNIVERSE</div><h1>HAYANG</h1><div class="official">F A N P A G E</div><h2 id="headline">빛나는 순간을 함께하는 공간</h2><p id="intro">하양의 방송 소식과 일상, 그리고 특별한 순간들.\n우리의 이야기를 이곳에서 함께해요.</p><div class="actions"><a class="btn primary" id="soop" href="https://www.sooplive.com/station/ttoi2e" target="_blank" rel="noopener noreferrer">SOOP 방송국 ↗</a><a class="btn" href="#schedule">방송 일정 보기</a></div><div class="hint" id="liveHint" style="margin-top:14px">방송 상태 · 관리자 수동 표시</div></div><div class="portrait"><img src="hayang.jpg" alt="HAYANG 프로필 사진"><span class="spark" aria-hidden="true">✦</span><span class="spark second" aria-hidden="true">✧</span><span class="portrait-label">HAYANG / SOOP</span></div></section>
@@ -84,7 +90,7 @@ function videoSource(raw){
   }
   if(['vod.sooplive.com','vod.sooplive.co.kr','vod.afreecatv.com','www.vod.afreecatv.com'].includes(h)){
     id=p.match(/^\/player\/(\d+)(?:\/|$)/i)?.[1];
-    if(id)return {kind:'frame',url:'https://vod.sooplive.co.kr/player/'+id+'/embed'};
+    if(id)return {kind:'frame',url:'https://vod.sooplive.co.kr/player/'+id+'/embed?autoPlay=true&mutePlay=true'};
   }
   if(['vimeo.com','www.vimeo.com','player.vimeo.com'].includes(h)){
     id=p.match(/^\/(?:video\/)?(\d+)(?:\/|$)/)?.[1];if(id){const hash=u.searchParams.get('h')||p.match(/^\/\d+\/([a-z0-9]+)\/?$/i)?.[1];return {kind:'frame',url:'https://player.vimeo.com/video/'+id+'?autoplay=1'+(hash?'&h='+encodeURIComponent(hash):'')};}
@@ -105,9 +111,9 @@ function openVideo(x,trigger){
   modal('videoModal',true);
   if(!source){unavailable();return;}
   if(source.kind==='frame'){
-    const frame=document.createElement('iframe');frame.title=x.title||'시그니처 영상';frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.src=source.url;stage.append(frame);hint.textContent='영상 제공처의 외부 재생 설정에 따라 재생이 제한될 수 있어요.';
+    const frame=document.createElement('iframe');frame.title=x.title||'시그니처 영상';frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.src=source.url;stage.append(frame);hint.textContent='자동 재생을 요청했어요. SOOP 영상은 음소거로 시작할 수 있으며, 소리는 플레이어에서 켤 수 있어요. 제공처나 브라우저에 따라 직접 재생이 필요할 수 있어요.';
   }else{
-    const video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='metadata';const poster=safe(x.thumbnail,true);if(poster)video.poster=poster;video.addEventListener('error',()=>{if(stage.contains(video))unavailable();},{once:true});video.src=source.url;stage.append(video);hint.textContent='재생 · 일시정지 · 볼륨 · 전체화면을 이용할 수 있어요.';video.play().catch(()=>{});
+    const video=document.createElement('video');video.controls=true;video.autoplay=true;video.playsInline=true;video.preload='auto';const poster=safe(x.thumbnail,true);if(poster)video.poster=poster;video.addEventListener('error',()=>{if(stage.contains(video))unavailable();},{once:true});video.src=source.url;stage.append(video);hint.textContent='재생 · 일시정지 · 볼륨 · 전체화면을 이용할 수 있어요.';video.play().catch(err=>{if(!stage.contains(video)||err.name!=='NotAllowedError')return;video.muted=true;video.play().then(()=>{if(stage.contains(video))hint.textContent='자동 재생 중 · 소리는 플레이어에서 켤 수 있어요.';}).catch(()=>{if(stage.contains(video))hint.textContent='브라우저가 자동 재생을 제한했어요. 재생 버튼을 눌러 주세요.';});});
   }
 }
 
