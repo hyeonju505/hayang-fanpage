@@ -271,7 +271,7 @@ const seasonPledgeTiers=[
  [1000,'공통 셀카 감사 쪽지']
 ];
 const seasonLowEligible=rows=>rows.filter(x=>Number(x.contribution)>=100&&Number(x.contribution)<=999).length;
-function seasonPledge(contribution,lowCount,isStreamer=false){if(isStreamer)return '스트리머';const n=Number(contribution);if(!Number.isSafeInteger(n)||n<100)return '';if(n<1000)return lowCount>=5?'역팬 or 냠냠핀볼':'5명 이상 시 적용';return seasonPledgeTiers.find(([min])=>n>=min)?.[1]||'';}
+function seasonPledge(contribution,lowCount,isStreamer=false){if(isStreamer)return '스트리머';const n=Number(contribution);if(!Number.isSafeInteger(n)||n<100)return '';if(n<1000)return '(5명이상 일시) 역팬 or 냠냠 핀볼';return seasonPledgeTiers.find(([min])=>n>=min)?.[1]||'';}
 // Reverse-fan reward is 3% of total contribution, rounded to a whole number.
 function seasonReverseFan(contribution,isStreamer=false){if(isStreamer)return '';const n=Number(contribution);return Number.isSafeInteger(n)&&n>=5000?seasonNumber(Math.round(n*3/100)):null;}
 function seasonTable(rows){
